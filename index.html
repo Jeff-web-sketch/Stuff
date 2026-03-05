@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<style>
+.div {
+	font-size: 20
+	}
+</style>
+<html>
+<body>
+	<h1>Binary Converter</h1>
+  <label for="binary">Binary (8-bit groups):</label>
+  <input type="text" id="binary" placeholder="e.g. 01000001 01100101">   
+  <div id="log"></div>
+
+  <script>
+    function binaryToText(str) {
+      return str
+        .split(' ')
+        .map(bin => String.fromCharCode(parseInt(bin, 2)))
+        .join('');
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+      const logDiv = document.getElementById('log');
+      const input = document.getElementById("binary");
+
+      input.addEventListener("input", function() {
+        // Ensure input length is multiple of 8 (ignoring spaces)
+        const clean = this.value.replace(/\s/g, '');
+        if (clean.length % 8 === 0 && clean.length > 0) {
+          logDiv.innerHTML = `<div>${binaryToText(this.value)}</div>`;
+        }
+      });
+    });
+  </script>
+</body>
+</html>   
